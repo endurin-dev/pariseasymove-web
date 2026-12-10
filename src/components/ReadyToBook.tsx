@@ -299,7 +299,7 @@ export default function ReadyToBook() {
           </div>
 
           <div className="rtb-ctas animate-fadeup" style={{ animationDelay: "0.65s" }}>
-            <a href="/booking" className="rtb-btn rtb-btn-primary">
+            <a href="/reservation" className="rtb-btn rtb-btn-primary">
               Book Your Transfer Now
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />

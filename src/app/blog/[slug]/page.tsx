@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts, getPostBySlug, getRelatedPosts, BlogSection } from "../blogData";
+import { createRouteMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -15,11 +16,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
+  const routeMetadata = createRouteMetadata(`/blog/${slug}`);
   return {
+    ...routeMetadata,
     title: post.metaTitle,
     description: post.metaDescription,
     keywords: post.keywords.join(", "),
     openGraph: {
+      ...routeMetadata.openGraph,
       title: post.metaTitle,
       description: post.metaDescription,
       type: "article",

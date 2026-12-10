@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPosts } from "./blogData";
+import { createRouteMetadata } from "@/lib/seo";
 
+const routeMetadata = createRouteMetadata("/blog");
 export const metadata: Metadata = {
+  ...routeMetadata,
   title: "Paris Travel Blog | Airport Transfers, Tips & Guides | PEM Transfers",
   description: "Expert guides on Paris airport transfers, family travel tips, chauffeur services, and everything you need to know before visiting Paris. Written by locals.",
   keywords: "Paris travel blog, CDG airport transfer guide, Paris taxi tips, Disneyland Paris transfer, Paris family travel",
   openGraph: {
+    ...routeMetadata.openGraph,
     title: "Paris Travel Blog | PEM Transfers",
     description: "Expert guides for travellers visiting Paris — airport transfers, family tips, chauffeur services and more.",
     type: "website",

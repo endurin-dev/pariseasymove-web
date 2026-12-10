@@ -10,14 +10,18 @@ import {
 } from "@/lib/events";
 import EventsClient from "./EventsClient";
 import EventCardSkeleton from "@/components/EventCardSkeleton";
+import { createRouteMetadata } from "@/lib/seo";
 
 export const revalidate = 21600;
 
+const routeMetadata = createRouteMetadata("/events");
 export const metadata: Metadata = {
+  ...routeMetadata,
   title: "Paris Events & Festivals | Paris Easy Move",
   description:
     "Find upcoming events, festivals, concerts and special activities in Paris and Europe. Book your transfer with Paris Easy Move.",
   openGraph: {
+    ...routeMetadata.openGraph,
     title: "Paris Events & Festivals",
     description:
       "Discover concerts, festivals, exhibitions and special events during your trip to Paris and Europe.",
@@ -43,7 +47,7 @@ function EventsJsonLd() {
           name: "Paris Events & Festivals",
           description:
             "Upcoming events, concerts, and festivals in Paris and Europe",
-          url: "https://pariseasymove.com/events",
+          url: "https://www.pariseasymove.com/events",
         }),
       }}
     />

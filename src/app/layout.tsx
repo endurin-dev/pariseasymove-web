@@ -4,6 +4,7 @@ import { Inter, Montserrat } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageViewTracker from "@/components/PageViewTracker";
+import { DEFAULT_OPEN_GRAPH } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -18,7 +19,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pariseasymove.com"),
+  metadataBase: new URL("https://www.pariseasymove.com"),
 
   title: {
     default: "Paris Airport Transfer | CDG, Orly, Disneyland Private Taxi",
@@ -47,27 +48,7 @@ export const metadata: Metadata = {
     follow: true,
   },
 
-  alternates: {
-    canonical: "https://pariseasymove.com",
-  },
-
-  openGraph: {
-    type: "website",
-    url: "https://pariseasymove.com",
-    title: "Paris Airport Transfer | Private Taxi CDG, Orly & Disneyland",
-    description:
-      "Premium private transfers in Paris. Book CDG, Orly, Disneyland & Versailles transfers. Fixed pricing. No prepayment required.",
-    siteName: "Paris Easy Move",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80",
-        width: 1200,
-        height: 630,
-        alt: "Paris airport transfer service near Eiffel Tower",
-      },
-    ],
-    locale: "en_US",
-  },
+  openGraph: DEFAULT_OPEN_GRAPH,
 
   twitter: {
     card: "summary_large_image",
@@ -131,7 +112,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               "@context": "https://schema.org",
               "@type": "TaxiService",
               name: "Paris Easy Move",
-              url: "https://pariseasymove.com",
+              url: "https://www.pariseasymove.com",
               areaServed: {
                 "@type": "City",
                 name: "Paris",

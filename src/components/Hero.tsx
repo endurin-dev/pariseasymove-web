@@ -295,6 +295,19 @@ export default function HeroSection() {
         }
         @media (max-width:767px) {
           .hero-body { padding:96px 4vw 32px; gap:32px; }
+          .hero-left,
+          .hero-left .eyebrow,
+          .hero-left .hero-h1,
+          .hero-left .hero-h1-sub,
+          .hero-left .hero-rule,
+          .hero-left .hero-desc,
+          .hero-left .pillars,
+          .hero-left .hero-ctas,
+          .booking-wrap {
+            animation:none !important;
+            opacity:1 !important;
+            transform:none !important;
+          }
           .hero-h1 { font-size:clamp(38px,11vw,56px); }
           .hero-h1-sub { font-size:clamp(24px,7.5vw,38px); margin-bottom:22px; }
           .hero-desc { font-size:14px; margin-bottom:28px; }
